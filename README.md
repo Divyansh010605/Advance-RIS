@@ -1,6 +1,6 @@
 # Advance-RIS: Multi-Disease Chest X-Ray AI Screening & Radiology Information System
 
-### NU401 Research & Clinical Platform · 439,000+ Radiographs (NIH ChestX-ray14 & MIMIC-CXR) · Tri-Model Consensus Ensemble · LayerCAM XAI · BioMedCLIP VLM Reporting · NVIDIA Jetson Edge Deployment · Full-Stack DICOM PACS
+### 439,000+ Radiographs (NIH ChestX-ray14 & MIMIC-CXR) · Tri-Model Consensus Ensemble · LayerCAM XAI · BioMedCLIP VLM Reporting · NVIDIA Jetson Edge Deployment · Full-Stack DICOM PACS
 
 [![FastAPI](https://img.shields.io/badge/API-FastAPI%200.115-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2+-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org)
@@ -17,7 +17,7 @@
 
 Medical imaging plays a vital role in the early detection and diagnosis of thoracic diseases. However, interpreting chest radiographs can be time-consuming and prone to observer variability due to complex anatomical overlaps, low contrast, and subtle lesion presentations. 
 
-**Advance-RIS** (NU401 Research & Development Project) is an integrated, hospital-grade **Radiology Information System (RIS)** and **Computer-Aided Diagnosis (CAD)** platform for automated multi-disease chest X-ray screening. Evolving from the preliminary NU302 prototype, Advance-RIS incorporates:
+**Advance-RIS** is an integrated, hospital-grade **Radiology Information System (RIS)** and **Computer-Aided Diagnosis (CAD)** platform for automated multi-disease chest X-ray screening. Evolving from the preliminary NU302 prototype, Advance-RIS incorporates:
 1. **Tri-Model Consensus Ensemble**: Combines **DenseNet-121**, **ResNet-50**, and **Swin Transformer (SwinCheX)** to classify 14 thoracic pathologies trained and validated across **439,000 frontal chest radiographs** from the **NIH ChestX-ray14** and **MIMIC-CXR** datasets. The ensemble produces a **fused heatmap** by blending per-model LayerCAM activations — there is no separate ensemble inference model.
 2. **Fine-Grained Visual Explainability**: Employs **LayerCAM** with pixel-wise spatial gradient weighting and super-Gaussian thoracic windowing for precise anatomical localization.
 3. **Vision-Language Grounded Reporting**: Evaluates **BioMedCLIP** image-text matching to generate editable, structured ACR-style Findings and Impressions with a human-in-the-loop review workflow and publication-grade PDF report exports.
@@ -183,7 +183,7 @@ Advance-RIS supports low-power, localized inference on **NVIDIA Jetson** edge ha
 | **DICOM Ingestion** | De-Identification | `pydicom` loader strips patient names, institutional addresses, and physician IDs. |
 | **Authentication** | Cryptographic Tokens | JSON Web Tokens (JWT) signed with HMAC-SHA256 and 7-day expiration. |
 | **Credential Security** | Salted Password Hashes | Passwords hashed with `bcryptjs` (salt rounds = 10); plaintext passwords never stored. |
-| **Access Control (RBAC)** | Role-Based Authorization | Granular access levels (`user`, `radiologist`, `admin`), restricting audit trails to administrators. |
+| **Access Control (RBAC)** | Role-Based Authorization | Gralar access levels (`user`, `radiologist`, `admin`), restricting audit trails to administrators. |
 | **API & Network Security** | Defense-in-Depth | Helmet HTTP headers, express-rate-limit (100 req/15 min), and isolated Docker network (`xray-net`). |
 | **Audit Logging** | HIPAA §164.312(b) | Immutable MongoDB `AuditLog` collection tracking user ID, IP, user agent, endpoint, and latency. |
 
@@ -382,4 +382,4 @@ npm start
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [Apache-2.0 License](LICENSE).
