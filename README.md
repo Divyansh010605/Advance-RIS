@@ -269,8 +269,8 @@ Docker Compose orchestrates all 4 services (**Frontend**, **Backend**, **AI Serv
 
 #### 1. Clone & Configure Environment
 ```bash
-git clone https://github.com/Divyansh010605/Capstone-1.git
-cd Capstone-1
+git clone https://github.com/Divyansh010605/Advance-RIS.git
+cd Advance-RIS
 ```
 
 #### 2. Start the Full Stack
